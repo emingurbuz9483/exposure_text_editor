@@ -1,19 +1,21 @@
 # Exposure Text Editor
 
-A small, fast, native macOS text editor. Write anything from a shopping list to
-a formatted document with headings and pictures, and save it as any file type
-you like.
+Küçük ve hızlı, macOS için yazılmış yerel bir metin editörü. Alışveriş
+listesinden başlıklı ve resimli belgelere kadar her şeyi yazabilir, istediğiniz
+dosya tipinde kaydedebilirsiniz.
 
-No Electron, no web view, no dependencies — the whole app is **332 KB**.
+Electron yok, web view yok, hiçbir bağımlılık yok — uygulamanın tamamı
+**332 KB**.
 
-![built with Swift](https://img.shields.io/badge/Swift-AppKit-orange)
-![size](https://img.shields.io/badge/app%20size-332%20KB-brightgreen)
+![Swift ile yazıldı](https://img.shields.io/badge/Swift-AppKit-orange)
+![boyut](https://img.shields.io/badge/uygulama%20boyutu-332%20KB-brightgreen)
 
 ---
 
-## Getting it running
+## Kurulum
 
-You need a Mac with the Xcode command line tools installed. Nothing else.
+Tek gereken, Xcode komut satırı araçlarının kurulu olduğu bir Mac. Başka hiçbir
+şeye ihtiyaç yok.
 
 ```bash
 git clone https://github.com/emingurbuz9483/exposure_text_editor.git
@@ -22,201 +24,202 @@ cd exposure_text_editor
 open "build/Exposure Text Editor.app"
 ```
 
-If you want the app permanently, drag `build/Exposure Text Editor.app` into your
-`/Applications` folder.
+Uygulamayı kalıcı olarak kullanmak isterseniz
+`build/Exposure Text Editor.app` dosyasını `/Applications` klasörüne sürükleyin.
 
-> **"Apple could not verify this app"** — the app is signed with an ad-hoc
-> signature rather than a paid developer certificate. Right-click the app and
-> choose **Open**, then confirm. You only need to do this once.
-
----
-
-## The first minute
-
-The editor opens with a blank page. Start typing.
-
-1. Type a line, then press **⌥⌘1** — it becomes a Title.
-2. Press **Return** and **⌥⌘0** to go back to Body text.
-3. Select a word and press **⌘B** for bold.
-4. Press **⇧⌘I** to drop in a picture.
-5. Press **⌘S** to save. Pick a name and a file type.
-
-You never have to remember to save again after that — see
-[Saving](#saving-and-file-types) below.
+> **"Apple bu uygulamayı doğrulayamadı"** uyarısı alırsanız: uygulama ücretli bir
+> geliştirici sertifikası yerine ad-hoc imza ile imzalanmış durumda. Uygulamaya
+> sağ tıklayıp **Aç**'ı seçin ve onaylayın. Bunu yalnızca bir kez yapmanız
+> yeterli.
 
 ---
 
-## Writing
+## İlk bir dakika
 
-### Text styles
+Editör boş bir sayfayla açılır. Yazmaya başlayın.
 
-Four paragraph styles, like the style menu in Google Docs. Pick one from the
-toolbar dropdown, or from **Format ▸ Style**, or with the keyboard:
+1. Bir satır yazın, ardından **⌥⌘1** tuşlayın — satır Başlık (Title) olur.
+2. **Return**'e, sonra **⌥⌘0**'a basarak normal metne (Body) dönün.
+3. Bir kelimeyi seçip **⌘B** ile kalınlaştırın.
+4. **⇧⌘I** ile araya bir resim ekleyin.
+5. **⌘S** ile kaydedin; bir isim ve dosya tipi seçin.
 
-| Style | Shortcut | Looks like |
+Bundan sonra kaydetmeyi hatırlamanıza hiç gerek kalmaz —
+[Kaydetme](#kaydetme-ve-dosya-tipleri) bölümüne bakın.
+
+---
+
+## Yazma
+
+### Yazı stilleri
+
+Google Docs'taki stil menüsü gibi dört paragraf stili var. Araç çubuğundaki
+açılır menüden, **Format ▸ Style** menüsünden ya da klavyeden seçebilirsiniz:
+
+| Stil | Kısayol | Görünüm |
 | --- | --- | --- |
-| Title | **⌥⌘1** | 30pt bold |
-| Heading | **⌥⌘2** | 22pt bold |
-| Subheading | **⌥⌘3** | 17pt medium |
-| Body | **⌥⌘0** | 14pt regular |
+| Title (Başlık) | **⌥⌘1** | 30pt kalın |
+| Heading (Ara başlık) | **⌥⌘2** | 22pt kalın |
+| Subheading (Alt başlık) | **⌥⌘3** | 17pt orta |
+| Body (Metin) | **⌥⌘0** | 14pt normal |
 
-The style applies to the whole paragraph the cursor is in. Select several
-paragraphs to change them all at once. The toolbar dropdown always shows the
-style your cursor is currently sitting in.
+Stil, imlecin bulunduğu paragrafın tamamına uygulanır. Birden fazla paragrafı
+seçerek hepsini bir kerede değiştirebilirsiniz. Araç çubuğundaki açılır menü her
+zaman imlecin o an içinde bulunduğu stili gösterir.
 
-### Bold, italic, underline
+### Kalın, italik, altı çizili
 
-**⌘B**, **⌘I**, **⌘U** — on the selection, or on whatever you type next if
-nothing is selected. They work on top of any style, so you can bold a single
-word inside a heading.
+**⌘B**, **⌘I**, **⌘U** — seçili metne uygulanır; hiçbir şey seçili değilse bundan
+sonra yazacaklarınıza. Stillerin üzerine uygulandıkları için bir başlığın içindeki
+tek bir kelimeyi kalınlaştırabilirsiniz.
 
-### Alignment
+### Hizalama
 
-**⌘{** left, **⌘|** centre, **⌘}** right. Also under **Format ▸ Alignment**,
-which additionally has Justify.
+**⌘{** sola, **⌘|** ortaya, **⌘}** sağa. Ayrıca **Format ▸ Alignment** menüsünde
+iki yana yaslama (Justify) seçeneği de var.
 
-### Indentation and the Tab key
+### Girinti ve Tab tuşu
 
-Tab does what you would expect in a document:
+Tab tuşu bir belgede beklediğiniz şeyi yapar:
 
-- Cursor at the **start of a line** → Tab pushes that whole line forward.
-- Cursor in the **middle of a line** → Tab inserts a tab stop, like a typewriter.
-- **Several lines selected** → Tab indents all of them together.
-- **⇧Tab** always pulls the line back.
-- **⌘]** and **⌘[** do the same thing from the keyboard, wherever the cursor is.
+- İmleç **satırın başındayken** → Tab o satırın tamamını ileri iter.
+- İmleç **satırın ortasındayken** → daktilodaki gibi bir tab durağı ekler.
+- **Birden fazla satır seçiliyken** → hepsini birlikte girintiler.
+- **⇧Tab** her durumda satırı geri çeker.
+- **⌘]** ve **⌘[** imleç neredeyse olsun aynı işi klavyeden yapar.
 
-In a plain text or source-code file (`.txt`, `.py`, `.json` …) Tab inserts a real
-tab character instead, because paragraph indentation is not something a `.py`
-file can store.
+Düz metin veya kaynak kod dosyalarında (`.txt`, `.py`, `.json` …) Tab bunun
+yerine gerçek bir tab karakteri ekler; çünkü paragraf girintisi bir `.py`
+dosyasının saklayabileceği bir şey değildir.
 
-### Undo
+### Geri alma
 
-**⌘Z** and **⇧⌘Z**. This covers everything, not just typing — applying a
-heading, indenting a paragraph and resizing a picture are all undoable, and a
-whole image drag counts as a single step.
-
----
-
-## Images
-
-### Adding one
-
-Any of these work:
-
-- **⇧⌘I**, or **Format ▸ Insert Image…**
-- **Drag** an image file straight onto the page
-- **Copy and paste** an image from anywhere
-
-The picture is placed where your cursor is, and scaled down to fit the page. A
-tall portrait photo is capped in height so it does not swallow the whole window.
-
-### Resizing one
-
-**Click the image.** A frame appears around it with a round handle in the
-bottom-right corner.
-
-- **Drag the handle** to resize it live.
-- **⌘+** (or **⌘=**) to make it bigger, **⌘-** to make it smaller.
-- **Format ▸ Image ▸ Fit to Page Width** to fill the column.
-- **Format ▸ Image ▸ Actual Size** to go back to the photo's own size.
-
-The proportions are always kept, so pictures never come out stretched. An image
-can't be made wider than the page or shrunk away to nothing.
-
-### A note on file types
-
-Images can only be stored in **Rich Text with Images (`.rtfd`)**. If you insert a
-picture into a brand new document, the editor quietly switches to that format for
-you. If your document is already saved as `.rtf` or as plain text, the status bar
-will tell you that the image won't be kept — use **File ▸ Save As…** and choose
-Rich Text with Images.
+**⌘Z** ve **⇧⌘Z**. Bu yalnızca yazmayı değil her şeyi kapsar — başlık uygulamak,
+paragraf girintilemek ve resim boyutlandırmak da geri alınabilir. Bir resmi
+sürükleyerek boyutlandırmanın tamamı tek bir adım sayılır.
 
 ---
 
-## Saving and file types
+## Resimler
 
-### Autosave
+### Resim ekleme
 
-**You do not need to press ⌘S.** Two seconds after you stop typing, your work is
-saved. The bottom-right of the window tells you where things stand:
+Şu yolların hepsi çalışır:
 
-| It says | Meaning |
+- **⇧⌘I** ya da **Format ▸ Insert Image…**
+- Bir resim dosyasını doğrudan sayfaya **sürükleyip bırakma**
+- Herhangi bir yerden **kopyalayıp yapıştırma**
+
+Resim imlecin bulunduğu yere yerleştirilir ve sayfaya sığacak şekilde küçültülür.
+Dikey (portre) bir fotoğrafın yüksekliği ayrıca sınırlanır; böylece tüm pencereyi
+kaplamaz.
+
+### Resim boyutlandırma
+
+**Resme tıklayın.** Çevresinde bir çerçeve ve sağ alt köşesinde yuvarlak bir
+tutamaç belirir.
+
+- **Tutamacı sürükleyerek** boyutu anlık olarak değiştirin.
+- **⌘+** (veya **⌘=**) büyütür, **⌘-** küçültür.
+- **Format ▸ Image ▸ Fit to Page Width** sayfa genişliğine yayar.
+- **Format ▸ Image ▸ Actual Size** fotoğrafın kendi boyutuna döndürür.
+
+En-boy oranı her zaman korunur, yani resimler asla ezilmiş görünmez. Bir resim
+sayfadan geniş yapılamaz ve görünmeyecek kadar küçültülemez.
+
+### Dosya tipi hakkında bir not
+
+Resimler yalnızca **Rich Text with Images (`.rtfd`)** biçiminde saklanabilir. Yeni
+bir belgeye resim eklerseniz editör sessizce bu biçime geçer. Belgeniz zaten
+`.rtf` veya düz metin olarak kaydedilmişse durum çubuğu resmin
+saklanamayacağını söyler — **File ▸ Save As…** ile Rich Text with Images'ı seçin.
+
+---
+
+## Kaydetme ve dosya tipleri
+
+### Otomatik kaydetme
+
+**⌘S'ye basmanıza gerek yok.** Yazmayı bıraktıktan iki saniye sonra çalışmanız
+kaydedilir. Pencerenin sağ altı durumu size söyler:
+
+| Yazan | Anlamı |
 | --- | --- |
-| `Draft` | Never saved to a file yet — but still kept safely, and it will come back if the app quits unexpectedly |
-| `Saving soon…` | You have unsaved edits; they'll be written in a moment |
-| `Saving…` | Writing to disk right now |
-| `Saved` / `All changes saved` | Everything is on disk |
+| `Draft` | Henüz bir dosyaya kaydedilmedi — ama yine de güvende, uygulama beklenmedik şekilde kapanırsa geri gelir |
+| `Saving soon…` | Kaydedilmemiş değişiklikler var, birazdan yazılacak |
+| `Saving…` | Şu anda diske yazılıyor |
+| `Saved` / `All changes saved` | Her şey diskte |
 
-### Choosing a file type
+### Dosya tipi seçme
 
-**⌘S** the first time (or **⇧⌘S** any time) opens the save panel with a **File
-Format** menu:
+İlk seferde **⌘S** (veya istediğiniz zaman **⇧⌘S**) kaydetme panelini bir **File
+Format** menüsüyle açar:
 
-| Format | Use it for | Keeps formatting? | Keeps images? |
+| Biçim | Ne için | Biçimlendirme? | Resim? |
 | --- | --- | --- | --- |
-| **Rich Text** (`.rtf`) | Formatted documents to share | Yes | No |
-| **Rich Text with Images** (`.rtfd`) | Documents with pictures | Yes | Yes |
-| **Plain Text** (`.txt`) | Notes, code, config, data | No | No |
+| **Rich Text** (`.rtf`) | Paylaşılacak biçimli belgeler | Evet | Hayır |
+| **Rich Text with Images** (`.rtfd`) | Resimli belgeler | Evet | Evet |
+| **Plain Text** (`.txt`) | Not, kod, yapılandırma, veri | Hayır | Hayır |
 
-You are not limited to those three extensions. Choose **Plain Text** and type any
-filename you want — `notes.md`, `script.py`, `data.json`, `hosts`, anything. The
-editor writes exactly the characters you see.
+Bu üç uzantıyla sınırlı değilsiniz. **Plain Text**'i seçip istediğiniz dosya adını
+yazabilirsiniz — `notlar.md`, `script.py`, `veri.json`, `hosts`, ne olursa.
+Editör tam olarak gördüğünüz karakterleri yazar.
 
-### Opening files
+### Dosya açma
 
-**⌘O** opens anything. `.rtf` and `.rtfd` open as formatted documents; everything
-else opens as text you can edit. Source files get a monospaced font
-automatically.
+**⌘O** her şeyi açar. `.rtf` ve `.rtfd` biçimli belge olarak, diğer her şey
+düzenleyebileceğiniz metin olarak açılır. Kaynak kod dosyaları otomatik olarak
+eşaralıklı (monospace) yazı tipiyle gösterilir.
 
-Files that are not UTF-8 — including Turkish Windows-1254 text — are detected and
-read correctly, and saved back in **the same encoding** they came in with, so
-opening someone's old file doesn't silently rewrite it.
-
----
-
-## The view
-
-- **⌃⌘N — Night Paper.** Dims the page for writing at night. This only changes
-  what you see; the file on disk stays normal black-on-white text, so it looks
-  right for everyone you send it to.
-- **⌃⌘F** — full screen.
-- The page scrolls continuously and grows as you write. There are no page breaks.
+UTF-8 olmayan dosyalar — Türkçe Windows-1254 metinleri dâhil — doğru algılanıp
+okunur ve **geldikleri kodlamayla** geri kaydedilir. Böylece birinin eski
+dosyasını açmanız o dosyayı sessizce bozmaz.
 
 ---
 
-## All keyboard shortcuts
+## Görünüm
 
-Press **⌘/** inside the app for this list at any time.
+- **⌃⌘N — Night Paper.** Gece yazmak için sayfayı karartır. Bu yalnızca sizin
+  gördüğünüzü değiştirir; diskteki dosya normal siyah-beyaz metin olarak kalır,
+  yani gönderdiğiniz herkeste doğru görünür.
+- **⌃⌘F** — tam ekran.
+- Sayfa kesintisiz kayar ve siz yazdıkça uzar. Sayfa sonu yoktur.
+
+---
+
+## Tüm klavye kısayolları
+
+Uygulama içinde **⌘/** ile bu listeye her an ulaşabilirsiniz.
 
 | | |
 | --- | --- |
-| **File** | |
-| ⌘N | New document |
-| ⌘O | Open any file |
-| ⌘S / ⇧⌘S | Save / Save As |
-| ⌘P | Print |
-| ⌘W | Close |
-| **Editing** | |
-| ⌘Z / ⇧⌘Z | Undo / Redo |
-| ⌘X ⌘C ⌘V | Cut / Copy / Paste |
-| ⌥⇧⌘V | Paste and match style |
-| ⌘A | Select all |
-| ⌘F | Find |
-| ⌘G / ⇧⌘G | Find next / previous |
-| **Formatting** | |
-| ⌘B / ⌘I / ⌘U | Bold / Italic / Underline |
+| **Dosya** | |
+| ⌘N | Yeni belge |
+| ⌘O | Herhangi bir dosyayı aç |
+| ⌘S / ⇧⌘S | Kaydet / Farklı kaydet |
+| ⌘P | Yazdır |
+| ⌘W | Kapat |
+| **Düzenleme** | |
+| ⌘Z / ⇧⌘Z | Geri al / İleri al |
+| ⌘X ⌘C ⌘V | Kes / Kopyala / Yapıştır |
+| ⌥⇧⌘V | Biçimi eşleyerek yapıştır |
+| ⌘A | Tümünü seç |
+| ⌘F | Bul |
+| ⌘G / ⇧⌘G | Sonrakini / öncekini bul |
+| **Biçimlendirme** | |
+| ⌘B / ⌘I / ⌘U | Kalın / İtalik / Altı çizili |
 | ⌥⌘1 ⌥⌘2 ⌥⌘3 ⌥⌘0 | Title / Heading / Subheading / Body |
-| ⌘{ ⌘\| ⌘} | Align left / centre / right |
-| Tab / ⇧Tab | Indent / outdent |
-| ⌘] / ⌘[ | Increase / decrease indent |
-| **Images** | |
-| ⇧⌘I | Insert image |
-| ⌘+ or ⌘= | Make the selected image larger |
-| ⌘- | Make it smaller |
-| **View** | |
+| ⌘{ ⌘\| ⌘} | Sola / ortaya / sağa hizala |
+| Tab / ⇧Tab | Girinti ekle / kaldır |
+| ⌘] / ⌘[ | Girintiyi artır / azalt |
+| **Resimler** | |
+| ⇧⌘I | Resim ekle |
+| ⌘+ veya ⌘= | Seçili resmi büyüt |
+| ⌘- | Küçült |
+| **Görünüm** | |
 | ⌃⌘N | Night Paper |
-| ⌃⌘F | Full screen |
-| ⌘/ | This shortcut list |
+| ⌃⌘F | Tam ekran |
+| ⌘/ | Bu kısayol listesi |
 
 ---
 
@@ -235,85 +238,89 @@ Press **⌘/** inside the app for this list at any time.
 
 ---
 
-## For developers
+## Geliştiriciler için
 
-### Building and testing
+### Derleme ve test
 
 ```bash
-./build.sh   # compiles, makes the .app, checks it is under 2 MB
-./test.sh    # 77 headless checks
+./build.sh   # derler, .app paketini oluşturur, 2 MB altında olduğunu doğrular
+./test.sh    # 77 başsız (headless) kontrol
 ```
 
-There is no Xcode project and no package manifest — `build.sh` calls `swiftc`
-directly and assembles the bundle by hand.
+Ortada bir Xcode projesi ya da paket dosyası yok — `build.sh` doğrudan `swiftc`
+çağırıyor ve uygulama paketini elle kuruyor.
 
-### Why native AppKit
+### Neden yerel AppKit
 
-The 2 MB target decides the architecture. Electron ships a ~150 MB Chromium;
-Tauri lands around 4–8 MB on macOS. A `swiftc`-compiled AppKit binary is 244 KB,
-and it wins on correctness too — `NSTextView` and `NSDocument` provide undo/redo,
-autosave-in-place, crash recovery, RTFD image embedding, find, spell check and
-printing as real system behaviour rather than reimplementations.
+Mimariyi belirleyen şey 2 MB hedefi. Electron ~150 MB'lık bir Chromium taşıyor;
+Tauri macOS'ta 4–8 MB civarında kalıyor. `swiftc` ile derlenmiş bir AppKit
+binary'si ise 244 KB. Üstelik doğruluk açısından da öne geçiyor: `NSTextView` ve
+`NSDocument`, undo/redo, autosave-in-place, çökme kurtarma, RTFD resim gömme,
+arama, yazım denetimi ve yazdırmayı taklit olarak değil **gerçek sistem
+davranışı** olarak veriyor.
 
-### Source layout
+### Kaynak dosyalar
 
-| File | Responsibility |
+| Dosya | Sorumluluk |
 | --- | --- |
-| `src/Document.swift` | `NSDocument`: format detection, encoding sniffing, read/write, autosave state, image sizes |
-| `src/TextStyle.swift` | Title / Heading / Subheading / Body — applying and detecting |
-| `src/EditorTextView.swift` | The writing surface: tab handling, indentation, styles, images and resizing |
-| `src/EditorViewController.swift` | Page layout, status bar, Night Paper |
-| `src/DocumentWindowController.swift` | Window and formatting toolbar |
-| `src/AppDelegate.swift` | Menu bar, built entirely in code |
-| `src/ShortcutsPanel.swift` | The ⌘/ shortcut reference |
+| `src/Document.swift` | `NSDocument`: biçim algılama, kodlama tespiti, okuma/yazma, otomatik kaydetme durumu, resim boyutları |
+| `src/TextStyle.swift` | Title / Heading / Subheading / Body — uygulama ve tespit |
+| `src/EditorTextView.swift` | Yazma yüzeyi: tab, girinti, stiller, resim ekleme ve boyutlandırma |
+| `src/EditorViewController.swift` | Sayfa yerleşimi, durum çubuğu, Night Paper |
+| `src/DocumentWindowController.swift` | Pencere ve biçimlendirme araç çubuğu |
+| `src/AppDelegate.swift` | Tamamen kodla kurulan menü çubuğu |
+| `src/ShortcutsPanel.swift` | ⌘/ kısayol listesi |
 
-### Decisions worth knowing
+### Bilinmesi gereken kararlar
 
-**Styles are plain font attributes, not custom ones.** A custom attribute key
-would be dropped the moment the document is written to RTF. Title is "30pt bold"
-and `TextStyle.detect` reads the style back from the size, so styles survive
-save/open *and* the file opens correctly in TextEdit, Pages or Word.
+**Stiller özel öznitelik değil, sıradan font öznitelikleridir.** Özel bir
+öznitelik anahtarı, belge RTF'e yazıldığı anda kaybolurdu. Title "30pt kalın"
+demektir ve `TextStyle.detect` stili punto boyutundan geri okur. Böylece stiller
+kaydet/aç döngüsünden sağ çıkar *ve* dosya TextEdit, Pages veya Word'de doğru
+açılır.
 
-**Formatting changes are undoable because they go through `shouldChangeText`.**
-`NSTextView` registers undo for typing automatically but not for attribute-only
-edits. Every style and indent change is wrapped in
-`shouldChangeText(inRanges:replacementStrings:)`, which is also what marks the
-document dirty so autosave picks it up.
+**Biçimlendirme değişiklikleri `shouldChangeText` üzerinden geçtiği için geri
+alınabilir.** `NSTextView` yazma işlemleri için undo'yu kendiliğinden kaydeder
+ama yalnızca öznitelik değiştiren düzenlemeler için kaydetmez. Her stil ve girinti
+değişikliği `shouldChangeText(inRanges:replacementStrings:)` ile sarmalanmıştır;
+bu aynı zamanda belgeyi "değişti" olarak işaretleyerek otomatik kaydetmeyi
+tetikler.
 
-**Bold and italic route through `NSFontManager.addFontTrait`.** That is the
-standard Cocoa path — it flows back through `NSTextView.changeFont:`, so it
-toggles correctly across mixed selections and is undoable for free.
+**Kalın ve italik `NSFontManager.addFontTrait` üzerinden gider.** Bu standart
+Cocoa yolu `NSTextView.changeFont:` üzerinden geri döner; karışık seçimlerde
+doğru çalışır ve geri alınabilirliği bedavaya gelir.
 
-**The TextKit 1 stack is built storage → layout manager → container → view.** An
-`NSLayoutManager` with no text storage is an incomplete stack, and `NSTextView`
-then reports a `nil` layout manager and silently refuses to edit.
+**TextKit 1 yığını storage → layout manager → container → view sırasıyla
+kurulur.** Metin deposu olmayan bir `NSLayoutManager` eksik bir yığındır;
+`NSTextView` o durumda `layoutManager` için `nil` döndürür ve sessizce
+düzenlemeyi reddeder.
 
-**An image goes where the caret is.** Presenting the file chooser takes first
-responder away from the text view, which collapses the selection to the start of
-the document, so the insertion point is captured before the sheet opens and
-restored afterwards.
+**Resim imlecin olduğu yere gider.** Dosya seçme panelini açmak metin görünümünden
+first responder'ı alır ve seçimi belgenin başına düşürür; bu yüzden ekleme noktası
+panel açılmadan önce saklanıp sonrasında geri yükleniyor.
 
-**The selection outline measures the image, not the line.**
-`boundingRect(forGlyphRange:)` returns the whole line fragment, which is taller
-than the picture, so the outline and drag handle are positioned from the baseline
-and the attachment's own size.
+**Seçim çerçevesi satırı değil resmi ölçer.**
+`boundingRect(forGlyphRange:)` satır parçasının tamamını döndürür ve bu resimden
+daha yüksektir; bu yüzden çerçeve ve sürükleme tutamacı taban çizgisi ile
+eklentinin kendi boyutundan hesaplanıyor.
 
-**Image sizes are stored beside the text.** RTFD records how large an image is
-drawn, but AppKit's reader discards those values and returns the attachment at
-full pixel size. The chosen sizes are written into the `.rtfd` package as a small
-property list in document order. Nothing is re-encoded, so resizing costs no image
-quality, and other apps simply ignore the extra file.
+**Resim boyutları metnin yanında saklanır.** RTFD bir resmin hangi boyutta
+çizildiğini kaydeder, ama AppKit'in okuyucusu bu değerleri atar ve eklentiyi tam
+piksel boyutunda geri verir. Seçilen boyutlar `.rtfd` paketinin içine, belge
+sırasına göre küçük bir property list olarak yazılıyor. Hiçbir şey yeniden
+kodlanmadığı için boyutlandırma görüntü kalitesine mal olmuyor; diğer uygulamalar
+da bu ek dosyayı görmezden geliyor.
 
-### Tests
+### Testler
 
-`./test.sh` builds the app sources against a headless harness and covers the
-things most likely to break quietly: RTF/RTFD/plain round-trips, bold and Title
-surviving a save-and-reopen, image scaling and embedding, non-UTF-8 decoding,
-tab-vs-indent behaviour, undo/redo of formatting, image resizing (aspect ratio,
-clamping, undo, persistence), and that the editing surface is genuinely wired to
-the document — clicking the middle of the page must land on the text view and
-typed text must reach the document.
+`./test.sh`, uygulama kaynaklarını başsız bir test koşumuyla derleyip sessizce
+bozulmaya en açık şeyleri kontrol eder: RTF/RTFD/düz metin gidiş-dönüşleri,
+kaydedip yeniden açtıktan sonra kalın ve Title'ın korunması, resim ölçekleme ve
+gömme, UTF-8 olmayan kod çözme, tab ve girinti davranışı, biçimlendirmenin geri
+alınması, resim boyutlandırma (en-boy oranı, sınırlar, geri alma, kalıcılık) ve
+düzenleme yüzeyinin belgeye gerçekten bağlı olması — sayfanın ortasına tıklamak
+metin görünümüne düşmeli ve yazılan metin belgeye ulaşmalı.
 
 ```
-77/77 checks passed
+77/77 kontrol geçti
 ```
